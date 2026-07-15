@@ -10,7 +10,8 @@ class DriverFactory:
     @staticmethod
     def create_driver():
 
-        if BROWSER.lower() == "chrome":
+        browser = BROWSER.lower()
+        if browser == "chrome":
             driver = webdriver.Chrome(
                 service=Service(ChromeDriverManager().install())
             )

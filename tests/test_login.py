@@ -1,24 +1,43 @@
 import pytest
 
-from pages.home_page import HomePage
-from test_data.users import TestUser
+from test_data.credentials import (ValidUser, InvalidUser)
 
 
 class TestLogin:
 
     @pytest.mark.smoke
     @pytest.mark.login
-    def test_valid_login(self, driver):
-
-        home_page = HomePage(driver)
-
-        home_page.open_home_page()
-
-        login_page = home_page.go_to_login_page()
+    def test_valid_login(self, login_page):
 
         login_page.login(
-            TestUser.VALID_EMAIL,
-            TestUser.VALID_PASSWORD
+            ValidUser.EMAIL,
+            ValidUser.PASSWORD
         )
 
-        assert "Barnaba" in login_page.get_logged_in_text()
+        assert login_page.get_logged_in_text() == "Logged in as YourName"
+
+    @pytest.mark.login
+    def test_invalid_login(self, login_page):
+
+        login_page.login(
+            InvalidUser.EMAIL,
+            InvalidUser.PASSWORD
+        )
+
+        assert (
+                login_page.get_login_error_message()
+                == "Your email or password is incorrect!"
+        )
+
+    @pytest.mark.smoke
+    @pytest.mark.login
+    def test_logout(self, login_page):
+
+        login_page.login(
+            ValidUser.EMAIL,
+            ValidUser.PASSWORD
+        )
+
+        login_page.logout()
+
+        assert login_page.is_login_form_displayed()

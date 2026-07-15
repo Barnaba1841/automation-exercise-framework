@@ -33,6 +33,10 @@ class LoginPage(BasePage):
         By.CSS_SELECTOR,
         "a[href='/logout']"
     )
+    LOGIN_ERROR_MESSAGE = (
+        By.XPATH,
+        "//div[@class='login-form']//form/p"
+    )
 
     # ==========================
     # Constructor
@@ -68,6 +72,12 @@ class LoginPage(BasePage):
 
     def get_logged_in_text(self):
         return self.get_text(self.LOGGED_IN_LABEL)
+
+    def get_login_error_message(self):
+        return self.get_text(self.LOGIN_ERROR_MESSAGE)
+
+    def is_login_form_displayed(self):
+        return self.is_element_visible(self.LOGIN_EMAIL_INPUT)
 
     # ==========================
     # Navigation

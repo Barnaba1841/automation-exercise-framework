@@ -16,7 +16,9 @@ class BasePage:
         )
 
     def find_all(self, locator):
-        return self.driver.find_elements(*locator)
+        return self.wait.until(
+            EC.visibility_of_all_elements_located(locator)
+        )
 
     def click(self, locator):
         self.find(locator).click()

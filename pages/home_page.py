@@ -1,7 +1,6 @@
 from selenium.webdriver.common.by import By
 
 from pages.base_page import BasePage
-from pages.login_page import LoginPage
 from utils.config_reader import BASE_URL
 
 
@@ -15,6 +14,10 @@ class HomePage(BasePage):
         By.CSS_SELECTOR,
         "a[href='/login']"
     )
+    PRODUCTS_LINK = (
+        By.CSS_SELECTOR,
+        "a[href='/products']"
+    )
 
     # ==========================
     # Constructor
@@ -27,12 +30,22 @@ class HomePage(BasePage):
     # Navigation
     # ==========================
 
-    def open_home_page(self):
+    def open(self):
         self.driver.get(BASE_URL)
 
     def go_to_login_page(self):
         self.click(self.SIGNUP_LOGIN_LINK)
+
+        from pages.login_page import LoginPage
+
         return LoginPage(self.driver)
+
+    def go_to_products_page(self):
+        self.click(self.PRODUCTS_LINK)
+
+        from pages.products_page import ProductsPage
+
+        return ProductsPage(self.driver)
 
     # ==========================
     # Validation

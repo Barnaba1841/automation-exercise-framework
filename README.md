@@ -1,73 +1,118 @@
-# Automation Exercise Framework
+# Automation Exercise Selenium Framework
 
-A beginner-friendly Selenium automation framework built using **Python**, **Pytest**, and the **Page Object Model (POM)**.
-
-The purpose of this project is to learn and demonstrate industry-standard automation testing practices while keeping the framework simple, clean, and maintainable.
+A Selenium UI Automation Framework built with **Python**, **Pytest**, and the **Page Object Model (POM)** to automate test scenarios on the Automation Exercise website.
 
 ---
 
-## Tech Stack
+## Project Overview
 
-* Python
-* Selenium WebDriver
-* Pytest
+This project demonstrates a clean and maintainable Selenium automation framework using modern automation best practices.
+
+### Features
+
+* Python + Selenium WebDriver
+* Pytest Test Framework
 * Page Object Model (POM)
-* WebDriver Manager
-* Git & GitHub
+* Configurable test execution using `config.ini`
+* Reusable Base Page
+* Driver Factory implementation
+* Externalized test data
+* Smoke and feature-based test markers
+* WebDriver Manager integration
+* Clean project structure
 
 ---
 
-## Project Structure
+# Project Structure
 
 ```text
 automation-exercise-framework/
-
+│
 ├── config/
+│   └── config.ini
+│
 ├── pages/
-├── reports/
-├── screenshots/
+│   ├── base_page.py
+│   ├── home_page.py
+│   ├── login_page.py
+│   ├── product_details_page.py
+│   └── products_page.py
+│
 ├── test_data/
+│   ├── credentials.py
+│   └── search_data.py
+│
 ├── tests/
+│   ├── test_home_page.py
+│   ├── test_login.py
+│   └── test_products.py
+│
 ├── utils/
+│   ├── config_reader.py
+│   └── driver_factory.py
 │
 ├── conftest.py
 ├── pytest.ini
-├── README.md
-└── requirements.txt
+├── requirements.txt
+├── .gitignore
+└── README.md
 ```
 
 ---
 
-## Features Implemented
+# Test Scenarios Implemented
 
-* Framework setup
-* Selenium WebDriver configuration
-* Driver Factory
-* Config Reader
-* Pytest Fixtures
-* Pytest Markers
-* Page Object Model (POM)
-* Home Page
-* Login Page
-* Valid Login Test
+### Home
+
+* Verify Home Page Title
+
+### Login
+
+* Valid Login
+* Invalid Login
+* Logout
+
+### Products
+
+* Open Products Page
+* Verify Products are Displayed
+* Search Existing Product
+* Search Non-Existing Product
+* View Product Details
 
 ---
 
-## Installation
+# Installation
 
-Clone the repository:
+Clone the repository
 
 ```bash
-git clone https://github.com/<your-username>/automation-exercise-framework.git
+git clone https://github.com/Barnaba1841/automation-exercise-framework.git
 ```
 
-Navigate to the project:
+Move into the project directory
 
 ```bash
 cd automation-exercise-framework
 ```
 
-Install dependencies:
+Create a virtual environment (recommended)
+
+### Windows
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate
+```
+
+### Linux / macOS
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+Install the dependencies
 
 ```bash
 pip install -r requirements.txt
@@ -75,112 +120,133 @@ pip install -r requirements.txt
 
 ---
 
-## Test Account
+# Configuration
 
-Create an account at:
-
-https://automationexercise.com
-
-Then update the following file:
+Project configuration is stored in:
 
 ```text
-test_data/users.py
+config/config.ini
 ```
 
 Example:
 
-```python
-class TestUser:
-
-    VALID_EMAIL = "your_email@example.com"
-    VALID_PASSWORD = "your_password"
-
-    INVALID_EMAIL = "invalid@example.com"
-    INVALID_PASSWORD = "WrongPassword123"
+```ini
+[DEFAULT]
+base_url = https://automationexercise.com
+browser = chrome
+implicit_wait = 5
+explicit_wait = 10
 ```
 
 ---
 
-## Run All Tests
+# Test Account Setup
+
+This repository **does not contain personal login credentials**.
+
+Before running the login tests:
+
+1. Create a free account on **https://automationexercise.com**
+2. Open:
+
+```text
+test_data/credentials.py
+```
+
+Replace:
+
+```python
+EMAIL = "youremail@gmail.com"
+PASSWORD = "yourpassword"
+```
+
+with your own Automation Exercise account credentials.
+
+If you verify the logged-in username in your tests, replace:
+
+```text
+Logged in as YourName
+```
+
+with your own username.
+
+---
+
+# Running Tests
+
+Run all tests
 
 ```bash
 pytest
 ```
 
----
-
-## Run Login Tests
-
-```bash
-pytest -m login
-```
-
----
-
-## Run Smoke Tests
+Run only smoke tests
 
 ```bash
 pytest -m smoke
 ```
 
----
+Run login tests
 
-## Current Project Status
+```bash
+pytest -m login
+```
 
-* ✅ Framework setup completed
-* ✅ Configuration management
-* ✅ Driver Factory
-* ✅ Base Page
-* ✅ Home Page
-* ✅ Login Page
-* ✅ Valid Login automation
+Run product tests
 
----
+```bash
+pytest -m products
+```
 
-## Planned Features
+Verbose mode
 
-* Invalid Login
-* User Registration
-* Logout
-* Product Search
-* Add to Cart
-* Remove from Cart
-* Contact Us
-* Checkout
-* HTML Reports
-* Screenshots on Failure
-* Logging
-* Data-Driven Testing
-* GitHub Actions (CI)
+```bash
+pytest -v
+```
 
 ---
 
-## Design Principles
+# Known Limitation
 
-* Clean Page Object Model
-* Reusable components
-* Minimal code duplication
-* Readable test cases
-* Modular framework design
+Automation Exercise occasionally displays **third-party Google advertisements** that may overlap the **View Product** link.
+
+If this happens:
+
+* Close the advertisement manually.
+* Re-run the `test_view_product_details` test.
+
+This behavior is caused by third-party advertisements on the website rather than the automation framework.
 
 ---
 
-## Learning Goals
+# Technologies Used
 
-This project is being developed step by step to understand:
-
+* Python
 * Selenium WebDriver
 * Pytest
-* Fixtures
-* Markers
-* Page Object Model
-* Framework Design
-* Python Best Practices
-* Git & GitHub
-* Test Automation Architecture
+* WebDriver Manager
 
 ---
 
-## Author
+# Future Improvements
 
-Barnaba Peddada
+* HTML Test Reports
+* Screenshot Capture on Test Failure
+* Cross-browser Support
+* CI/CD Integration (GitHub Actions)
+* Logging
+* Data-driven Testing
+* API Test Integration
+
+---
+
+# Author
+
+**Barnaba Peddada**
+
+GitHub:
+https://github.com/Barnaba1841
+
+---
+
+Thank you for checking out this project!
